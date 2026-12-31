@@ -150,6 +150,14 @@ button:focus-visible, label:focus-visible, input:focus-visible { outline: 2px so
   <p class="small" id="onlineStatus" style="margin:8px 4px">Онлайн-каталог Jamendo — независимые исполнители и музыка с открытыми лицензиями.</p>
  </div>
  <div class="grid" id="tracks"></div>
+ <h2 class="section-title">Исполнители</h2>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px">
+  <input class="search" id="artistSearch" type="search" placeholder="Найти исполнителя, например Kai Angel или 9mice..." aria-label="Поиск исполнителей">
+  <button class="pill" id="searchArtists" type="button">Найти артиста</button>
+ </div>
+ <p class="small" id="artistStatus">Поиск по MusicBrainz: информация об исполнителях и релизах. Воспроизведение доступно только из музыкальных источников с разрешением.</p>
+ <div class="grid" id="artists"></div>
+ <div id="artistReleases"></div>
  <p class="small" style="margin-top:22px">Добавляй аудиофайлы, которыми владеешь или которые имеешь право слушать. Файлы остаются на твоём устройстве.</p>
 </main>
 <div class="player">
@@ -198,6 +206,55 @@ async function searchJamendo(){
   setStatus('Не удалось загрузить каталог: '+err.message+'. Проверь подключение к интернету и попробуй позже.');
  }finally{$('#searchOnline').disabled=false}
 }
+
+let lastMusicBrainzRequest=0;
+const artistCache=new Map();
+async function mbFetch(url){
+ const wait=Math.max(0,1100-(Date.now()-lastMusicBrainzRequest));
+ if(wait) await new Promise(r=>setTimeout(r,wait));
+ lastMusicBrainzRequest=Date.now();
+ const res=await fetch(url,{headers:{'Accept':'application/json'}});
+ if(!res.ok)throw new Error('MusicBrainz HTTP '+res.status);
+ return res.json();
+}
+async function searchArtists(){
+ const q=$('#artistSearch').value.trim();
+ if(!q){$('#artistStatus').textContent='Введи имя исполнителя.';return}
+ $('#searchArtists').disabled=true;
+ $('#artistStatus').textContent='Ищем исполнителей…';
+ $('#artistReleases').innerHTML='';
+ try{
+  const url='https://musicbrainz.org/ws/2/artist/?'+new URLSearchParams({query:q,fmt:'json',limit:'20'});
+  const data=await mbFetch(url);
+  const results=data.artists||[];
+  $('#artists').innerHTML=results.length?results.map(a=>`<div class="tile artist-tile" data-mbid="${escapeHtml(a.id)}"><div class="cover">♫</div><strong>${escapeHtml(a.name)}</strong><span class="small">${escapeHtml([a.type,a.country,a['life-span']?.begin].filter(Boolean).join(' · ')||'Исполнитель')}</span></div>`).join(''):'<div class="empty">Исполнителей не нашли. Попробуй другое написание.</div>';
+  $('#artistStatus').textContent=`Найдено исполнителей: ${results.length}. Нажми на карточку, чтобы посмотреть релизы.`;
+  $('#artists').querySelectorAll('.artist-tile').forEach(el=>el.onclick=()=>loadArtistReleases(el.dataset.mbid,el.querySelector('strong').textContent));
+ }catch(e){$('#artistStatus').textContent='Не удалось загрузить каталог исполнителей: '+e.message+'. Попробуй позже.'}
+ finally{$('#searchArtists').disabled=false}
+}
+async function loadArtistReleases(mbid,name){
+ $('#artistReleases').innerHTML='<p class="small">Загружаем релизы '+escapeHtml(name)+'…</p>';
+ try{
+  const data=await mbFetch('https://musicbrainz.org/ws/2/release-group/?'+new URLSearchParams({artist:mbid,fmt:'json',limit:'30'}));
+  const groups=data['release-groups']||[];
+  if(!groups.length){$('#artistReleases').innerHTML='<p class="small">Для этого исполнителя релизы пока не найдены.</p>';return}
+  $('#artistReleases').innerHTML=`<h3 class="section-title">Релизы: ${escapeHtml(name)}</h3><div class="grid" id="releaseGrid">${groups.map(g=>`<div class="tile"><div class="cover" id="cover-${g.id}">♫</div><strong>${escapeHtml(g.title)}</strong><span class="small">${escapeHtml([g['first-release-date'],g['primary-type']].filter(Boolean).join(' · '))}</span></div>`).join('')}</div><p class="small">Данные об исполнителе и релизах предоставлены MusicBrainz. Обложки доступны не для всех релизов.</p>`;
+  groups.forEach(async g=>{
+   try{
+    const art=await fetch('https://coverartarchive.org/release-group/'+encodeURIComponent(g.id));
+    if(!art.ok)return;
+    const info=await art.json();
+    const front=(info.images||[]).find(x=>x.front)||info.images?.[0];
+    const node=document.getElementById('cover-'+g.id);
+    if(node&&front?.image)node.innerHTML=`<img src="${escapeHtml(front.thumbnails?.['250']||front.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`;
+   }catch(_){}
+  });
+ }catch(e){$('#artistReleases').innerHTML='<p class="small">Не удалось загрузить релизы: '+escapeHtml(e.message)+'</p>'}
+}
+$('#searchArtists').onclick=searchArtists;
+$('#artistSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchArtists()});
+
 $('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('#uploadSide').onclick=()=>$('#files').click();
 $('#searchOnline').onclick=searchJamendo;
