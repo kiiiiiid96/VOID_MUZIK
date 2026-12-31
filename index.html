@@ -17,6 +17,109 @@ main{padding:30px;overflow:auto;max-height:calc(100vh - 112px)}.top{display:flex
 .search{width:min(420px,100%);background:#202820;border:1px solid #344238;border-radius:25px;padding:12px 16px;color:white;outline:none}.section-title{margin:26px 0 14px;font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.tile{background:var(--panel2);padding:13px;border-radius:12px;cursor:pointer;transition:.15s}.tile:hover{background:#26342a;transform:translateY(-2px)}.cover{height:135px;border-radius:9px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#315d40,#17271d);margin-bottom:10px}.tile strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile .small{display:block;margin-top:3px}.empty{padding:24px;border:1px dashed #3b4b3e;border-radius:12px;color:var(--muted)}
 .player{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;padding:12px 20px;gap:18px}.now{display:flex;align-items:center;gap:12px;min-width:0}.mini-cover{width:54px;height:54px;border-radius:8px;background:#24452e;display:grid;place-items:center;font-size:23px;flex:none}.now strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.controls{text-align:center}.buttons{display:flex;justify-content:center;align-items:center;gap:20px}.buttons button{background:none;border:0;color:white;font-size:20px;cursor:pointer}.buttons .play{background:var(--green);color:#071008;border-radius:50%;width:38px;height:38px;font-size:17px}.progress{display:flex;align-items:center;gap:9px;margin-top:7px;color:var(--muted);font-size:11px}.progress input{flex:1;accent-color:var(--green)}.volume{text-align:right}.volume input{width:100px;accent-color:var(--green)}input[type=file]{display:none}
 @media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr 100px}.app aside{grid-row:auto;gap:8px;padding:12px}.nav{display:flex}.nav button{width:auto}.library{display:none}main{max-height:none;padding:18px}.player{grid-column:1;grid-template-columns:1fr 1fr}.volume{display:none}.hero .orb{display:none}}
+
+/* VOID MUZIK responsive refresh */
+html { -webkit-text-size-adjust: 100%; }
+button, label, input { touch-action: manipulation; }
+button:focus-visible, label:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .app { grid-template-columns: 205px minmax(0,1fr); }
+  main { padding: 22px; }
+  .player { gap: 10px; padding: 10px 14px; }
+  .buttons { gap: 13px; }
+}
+@media (max-width: 700px) {
+  body { min-height: 100dvh; }
+  .app {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 100dvh;
+    padding: 0 0 calc(116px + env(safe-area-inset-bottom));
+  }
+  aside {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    grid-row: auto;
+    border: 0;
+    border-bottom: 1px solid #29352c;
+    border-radius: 0;
+    padding: 10px 14px 8px;
+    gap: 8px;
+    background: rgba(10,15,11,.97);
+    backdrop-filter: blur(14px);
+  }
+  .logo { font-size: 21px; letter-spacing: 1.5px; }
+  .nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav button, .side-action {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    min-height: 40px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .library { display: flex; border: 0; padding: 0; gap: 6px; overflow-x: auto; }
+  .library h3, aside > .small { display: none; }
+  main {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    padding: 18px 14px 24px;
+    background: transparent;
+  }
+  .top { align-items: flex-start; }
+  .top h1 { font-size: clamp(24px, 7vw, 31px); line-height: 1.12; }
+  .top .pill { padding: 9px 12px; font-size: 12px; white-space: nowrap; }
+  .hero { margin: 18px 0; padding: 20px 17px; min-height: 150px; }
+  .hero h2 { font-size: 22px; line-height: 1.15; }
+  .hero p { font-size: 13px; max-width: 260px; }
+  .hero .orb { display: none; }
+  .section-title { margin: 22px 0 12px; font-size: 18px; }
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .tile { padding: 10px; min-width: 0; }
+  .cover { height: auto; aspect-ratio: 1 / 1; font-size: 38px; }
+  .tile strong { font-size: 13px; }
+  .tile .small { font-size: 11px; }
+  .player {
+    position: fixed;
+    z-index: 10;
+    left: 0; right: 0; bottom: 0;
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "now now" "controls controls";
+    gap: 7px;
+    padding: 9px 13px calc(9px + env(safe-area-inset-bottom));
+    border: 1px solid #344238;
+    border-bottom: 0;
+    border-radius: 15px 15px 0 0;
+    background: rgba(16,22,17,.98);
+    box-shadow: 0 -8px 30px #0008;
+  }
+  .now { grid-area: now; gap: 9px; }
+  .mini-cover { width: 38px; height: 38px; font-size: 18px; }
+  .now strong { font-size: 13px; }
+  .now .small { font-size: 11px; }
+  .controls { grid-area: controls; display: grid; grid-template-columns: 1fr; }
+  .buttons { gap: clamp(17px, 7vw, 32px); }
+  .buttons button { min-width: 30px; min-height: 34px; font-size: 19px; }
+  .buttons .play { width: 38px; height: 38px; min-height: 38px; }
+  .progress { margin-top: 3px; gap: 7px; }
+  .progress input { min-width: 0; }
+  .volume { display: none; }
+}
+@media (max-width: 360px) {
+  .top { gap: 8px; }
+  .top .pill { font-size: 11px; padding: 8px 9px; }
+  .nav button { padding: 8px 9px; }
+  .library .side-action { padding: 7px 9px; font-size: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -39,6 +142,13 @@ main{padding:30px;overflow:auto;max-height:calc(100vh - 112px)}.top{display:flex
  <div class="top"><div><div class="small">ТВОЯ МУЗЫКА</div><h1 id="heading">С возвращением</h1></div><label class="pill" for="files">＋ Добавить треки</label><input id="files" type="file" accept="audio/*" multiple></div>
  <section class="hero"><div><h2>Музыка без подписки.</h2><p>Слушай свои аудиофайлы прямо в браузере.</p><label class="pill" for="files">Выбрать музыку</label></div><div class="orb">♫</div></section>
  <h2 class="section-title" id="sectionTitle">Твои треки</h2>
+ <div id="onlinePanel" style="margin:0 0 18px">
+  <div style="display:flex;gap:9px;flex-wrap:wrap">
+   <input class="search" id="onlineSearch" type="search" placeholder="Найти трек или исполнителя..." aria-label="Поиск музыки">
+   <button class="pill" id="searchOnline" type="button">Искать музыку</button>
+  </div>
+  <p class="small" id="onlineStatus" style="margin:8px 4px">Онлайн-каталог Jamendo — независимые исполнители и музыка с открытыми лицензиями.</p>
+ </div>
  <div class="grid" id="tracks"></div>
  <p class="small" style="margin-top:22px">Добавляй аудиофайлы, которыми владеешь или которые имеешь право слушать. Файлы остаются на твоём устройстве.</p>
 </main>
@@ -51,22 +161,48 @@ main{padding:30px;overflow:auto;max-height:calc(100vh - 112px)}.top{display:flex
 <audio id="audio"></audio>
 <script>
 const $=s=>document.querySelector(s), audio=$('#audio');
+const JAMENDO_CLIENT_ID='766371c7';
 let songs=[], current=-1, favorites=new Set(), view='home', repeat=false, shuffle=false;
 const fmt=n=>{if(!isFinite(n))return'0:00';return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
  let list=view==='favorites'?songs.filter(s=>favorites.has(s.id)):songs;
  $('#heading').textContent=view==='favorites'?'Избранное':view==='tracks'?'Мои треки':view==='search'?'Поиск':'С возвращением';
- $('#sectionTitle').textContent=view==='favorites'?'Понравившиеся треки':view==='search'?'Результаты поиска':'Твоя музыка';
- $('#tracks').innerHTML=list.length?list.map(s=>`<div class="tile" data-id="${s.id}"><div class="cover">♫</div><strong>${escapeHtml(s.name)}</strong><span class="small">${escapeHtml(s.artist||'Локальный файл')}</span></div>`).join(''):'<div class="empty">Пока пусто. Нажми «Добавить треки» и выбери аудиофайлы на устройстве.</div>';
- $('#tracks').querySelectorAll('.tile').forEach(el=>el.onclick=()=>playSong(songs.findIndex(s=>s.id===Number(el.dataset.id))));
+ $('#sectionTitle').textContent=view==='favorites'?'Понравившиеся треки':view==='search'?'Результаты поиска':'Твои треки';
+ $('#tracks').innerHTML=list.length?list.map(s=>`<div class="tile" data-id="${s.id}"><div class="cover">${s.image?`<img src="${escapeHtml(s.image)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`:'♫'}</div><strong>${escapeHtml(s.name)}</strong><span class="small">${escapeHtml(s.artist||'Локальный файл')}</span></div>`).join(''):'<div class="empty">Пока здесь пусто. Найди музыку в онлайн-каталоге или добавь свои аудиофайлы.</div>';
+ $('#tracks').querySelectorAll('.tile').forEach(el=>el.onclick=()=>playSong(songs.findIndex(s=>String(s.id)===el.dataset.id)));
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addFiles(files){[...files].filter(f=>f.type.startsWith('audio/')).forEach(f=>songs.push({id:Date.now()+Math.random(),name:f.name.replace(/\.[^.]+$/,''),artist:'Твой файл',url:URL.createObjectURL(f)}));render()}
-function playSong(i){if(i<0||i>=songs.length)return;current=i;audio.src=songs[i].url;audio.play();update()}
-function update(){$('#songName').textContent=songs[current]?.name||'Ничего не играет';$('#artist').textContent=songs[current]?.artist||'Добавь свои треки';$('#play').textContent=audio.paused?'▶':'Ⅱ';$('#like').textContent=songs[current]&&favorites.has(songs[current].id)?'♥':'♡'}
+function addFiles(files){[...files].filter(f=>f.type.startsWith('audio/')).forEach(f=>songs.push({id:'local-'+Date.now()+Math.random(),name:f.name.replace(/\.[^.]+$/,''),artist:'Твой файл',url:URL.createObjectURL(f)}));render()}
+function playSong(i){if(i<0||i>=songs.length)return;current=i;audio.src=songs[i].url;audio.play().catch(()=>setStatus('Браузер не разрешил воспроизведение. Нажми ▶ ещё раз.'));update()}
+function update(){$('#songName').textContent=songs[current]?.name||'Ничего не играет';$('#artist').textContent=songs[current]?.artist||'Найди музыку или добавь файлы';$('#miniCover').innerHTML=songs[current]?.image?`<img src="${escapeHtml(songs[current].image)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`:'♫';$('#play').textContent=audio.paused?'▶':'Ⅱ';$('#like').textContent=songs[current]&&favorites.has(songs[current].id)?'♥':'♡'}
+function setStatus(t){$('#onlineStatus').textContent=t}
+async function searchJamendo(){
+ const q=$('#onlineSearch').value.trim();
+ if(!q){setStatus('Введи название трека или исполнителя.');return}
+ setStatus('Ищем музыку…');
+ $('#searchOnline').disabled=true;
+ try{
+  const params=new URLSearchParams({client_id:JAMENDO_CLIENT_ID,format:'json',limit:'30',namesearch:q,include:'musicinfo',audioformat:'mp32',imagesize:'300'});
+  const response=await fetch('https://api.jamendo.com/v3.0/tracks/?'+params.toString());
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.headers?.status!=='success')throw new Error(data.headers?.error_message||'Ошибка каталога');
+  const results=(data.results||[]).filter(t=>t.audio);
+  const online=results.map(t=>({id:'jamendo-'+t.id,name:t.name,artist:t.artist_name||'Неизвестный исполнитель',image:t.album_image||t.image||'',url:t.audio,license:t.license_ccurl||'',source:'Jamendo',shareurl:t.shareurl||''}));
+  // Keep local files and replace the previous online search results.
+  songs=songs.filter(s=>s.source!=='Jamendo').concat(online);
+  view='search';document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view==='search'));
+  render();
+  setStatus(online.length?`Найдено треков: ${online.length}. Выбери карточку, чтобы слушать. Условия лицензии указаны на странице каждого трека.`:'Ничего не найдено. Попробуй другое название.');
+ }catch(err){
+  setStatus('Не удалось загрузить каталог: '+err.message+'. Проверь подключение к интернету и попробуй позже.');
+ }finally{$('#searchOnline').disabled=false}
+}
 $('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('#uploadSide').onclick=()=>$('#files').click();
-$('#play').onclick=()=>{if(current<0){if(songs.length)playSong(0)}else if(audio.paused)audio.play();else audio.pause();update()};
+$('#searchOnline').onclick=searchJamendo;
+$('#onlineSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchJamendo()});
+$('#play').onclick=()=>{if(current<0){if(songs.length)playSong(0)}else if(audio.paused)audio.play().catch(()=>{});else audio.pause();update()};
 $('#next').onclick=()=>{if(!songs.length)return;playSong(shuffle?Math.floor(Math.random()*songs.length):(current+1)%songs.length)};
 $('#prev').onclick=()=>{if(!songs.length)return;playSong((current-1+songs.length)%songs.length)};
 $('#like').onclick=()=>{if(!songs[current])return;let id=songs[current].id;favorites.has(id)?favorites.delete(id):favorites.add(id);update();if(view==='favorites')render()};

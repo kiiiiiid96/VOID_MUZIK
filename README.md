@@ -1,14 +1,12 @@
-# VOID MUSIC
+# VOID MUZIK
 
-A lightweight browser-based music player for audio files the user owns or is licensed to use.
+Responsive browser music player with Jamendo API search and local audio playback.
 
-## Run locally
-Open `index.html` in a modern browser.
+- Search tracks by name using Jamendo's public read API.
+- Stream URLs and artwork are supplied by Jamendo.
+- Tracks can have different Creative Commons/licensing terms. Respect each track's license and Jamendo API terms.
+- The Jamendo Client ID is public app configuration. Never put a Client Secret in this frontend or commit it to GitHub.
+- Local files are played in the browser and are not uploaded.
 
-## Publish with GitHub Pages
-1. Create a new public GitHub repository named `void-music`.
-2. Upload `index.html` and this `README.md` to the repository root.
-3. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. Wait for the Pages deployment. The site URL will be shown in the Pages settings.
-
-No Spotify catalog, copyrighted audio, or Spotify branding is bundled.
+## Deploy
+Upload `index.html` and `README.md` to the root of your GitHub Pages repository and commit the changes.
